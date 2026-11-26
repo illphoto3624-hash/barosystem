@@ -1,0 +1,45 @@
+# 네이버 블로그 새 글을 하루 3번 가져와 홈페이지 "블로그 소식" 칸을 새로 고친다.
+# 깃허브에 올린 뒤부터 깃허브가 대신 실행한다 (이 컴퓨터가 꺼져 있어도 된다).
+# 깃허브 시간은 영국 기준(UTC)이라 한국 시간에서 9시간을 뺀 값으로 적는다.
+# 깃허브 사정에 따라 몇 분에서 수십 분 늦게 실행될 수 있다.
+
+name: 블로그 새 글 가져오기
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 한국 아침 8시
+    - cron: "0 4 * * *"    # 한국 낮 1시
+    - cron: "0 10 * * *"   # 한국 저녁 7시
+  workflow_dispatch:        # Actions 화면에서 손으로 바로 실행하는 단추
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 블로그 글 가져오기
+        run: node scripts/fetch-blog.mjs
+
+      - name: 바뀐 것이 있으면 저장
+        run: |
+          git add data/blog-posts.js images/blog
+          if git diff --cached --quiet; then
+            echo "새 글 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "블로그 소식 새로 고침"
+          git push

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://illphoto3624-hash.github.io/barosystem/sitemap.xml
