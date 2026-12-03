@@ -1,6 +1,12 @@
 // scripts/fetch-blog.mjs 가 자동으로 만드는 파일입니다. 손으로 고치지 마세요.
 window.BLOG_POSTS = [
   {
+    "title": "전주복합기임대 복합기 설치, 사무실 책상 위에 올려 놓고 왔어요",
+    "date": "2026.12.03",
+    "url": "https://blog.naver.com/illphoto/224502430714",
+    "image": "images/blog/224502430714.jpg"
+  },
+  {
     "title": "전주복합기임대 한의원 캐논복합기 설치 후기",
     "date": "2026.11.29",
     "url": "https://blog.naver.com/illphoto/224496739683",
@@ -29,11 +35,5 @@ window.BLOG_POSTS = [
     "date": "2026.11.22",
     "url": "https://blog.naver.com/illphoto/224486843407",
     "image": "images/blog/224486843407.jpg"
-  },
-  {
-    "title": "전주 캐논 gx7092 복합기 설치, 서류함 위에 놓아도 괜찮을까요",
-    "date": "2026.11.18",
-    "url": "https://blog.naver.com/illphoto/224481486044",
-    "image": "images/blog/224481486044.jpg"
   }
 ];
