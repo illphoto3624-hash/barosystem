@@ -1,6 +1,12 @@
 // scripts/fetch-blog.mjs 가 자동으로 만드는 파일입니다. 손으로 고치지 마세요.
 window.BLOG_POSTS = [
   {
+    "title": "전주복합기임대 작은 방 책상에 복합기 설치하고 시험 출력까지 해 봤어요",
+    "date": "2026.12.11",
+    "url": "https://blog.naver.com/illphoto/224512701231",
+    "image": "images/blog/224512701231.jpg"
+  },
+  {
     "title": "전주복합기임대 프린터 설치, 데스크 아래 빈자리에 놓고 시험 출력까지 했어요",
     "date": "2026.12.09",
     "url": "https://blog.naver.com/illphoto/224510490444",
@@ -29,11 +35,5 @@ window.BLOG_POSTS = [
     "date": "2026.12.03",
     "url": "https://blog.naver.com/illphoto/224502430714",
     "image": "images/blog/224502430714.jpg"
-  },
-  {
-    "title": "전주복합기임대 한의원 캐논복합기 설치 후기",
-    "date": "2026.11.29",
-    "url": "https://blog.naver.com/illphoto/224496739683",
-    "image": "images/blog/224496739683.jpg"
   }
 ];
